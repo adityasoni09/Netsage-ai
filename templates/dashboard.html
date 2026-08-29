@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        NetSage AI Dashboard
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-shell">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                N
+            </div>
+
+            <div>
+
+                <h2>
+                    NetSage
+                </h2>
+
+                <span>
+                    Network Intelligence
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="nav">
+
+            <a
+                href="/troubleshoot"
+                class="nav-item"
+            >
+                <span>◇</span>
+                Troubleshoot
+            </a>
+
+
+            <a
+                href="/dashboard"
+                class="nav-item active"
+            >
+                <span>▣</span>
+                Dashboard
+            </a>
+
+
+            <a
+                href="/cases"
+                class="nav-item"
+            >
+                <span>▥</span>
+                Case Library
+            </a>
+
+
+            <a
+                href="/reviews"
+                class="nav-item"
+            >
+                <span>✓</span>
+                Review History
+            </a>
+
+
+            <a
+                href="/responsible-ai"
+                class="nav-item"
+            >
+                <span>◎</span>
+                Responsible AI
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="status-dot"></div>
+
+            <div>
+
+                <strong>
+                    Local AI Online
+                </strong>
+
+                <small>
+                    Evidence Engine Active
+                </small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN DASHBOARD
+    ====================================================== -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    NETWORK INTELLIGENCE
+                </p>
+
+                <h1>
+                    NetSage AI Dashboard
+                </h1>
+
+                <p class="subtitle">
+                    Troubleshooting activity,
+                    human decisions and Responsible AI monitoring.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-badge">
+
+                <div class="pulse"></div>
+
+                Local AI Active
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             KPI CARDS
+        ================================================== -->
+
+        <section class="metrics">
+
+            <article class="metric-card">
+
+                <div class="metric-label">
+                    Total Cases
+                </div>
+
+                <div
+                    id="totalCases"
+                    class="metric-value"
+                >
+                    --
+                </div>
+
+                <div class="metric-foot">
+                    Troubleshooting library
+                </div>
+
+            </article>
+
+
+            <article class="metric-card">
+
+                <div class="metric-label">
+                    Human Reviewed
+                </div>
+
+                <div
+                    id="totalReviews"
+                    class="metric-value"
+                >
+                    --
+                </div>
+
+                <div
+                    id="reviewRate"
+                    class="metric-foot"
+                >
+                    --
+                </div>
+
+            </article>
+
+
+            <article class="metric-card highlight">
+
+                <div class="metric-label">
+                    AI Accepted by Human
+                </div>
+
+                <div
+                    id="agreementRate"
+                    class="metric-value"
+                >
+                    --
+                </div>
+
+                <div class="metric-foot">
+                    Human-approved AI diagnoses
+                </div>
+
+            </article>
+
+
+            <article class="metric-card warning">
+
+                <div class="metric-label">
+                    Human Corrections
+                </div>
+
+                <div
+                    id="corrections"
+                    class="metric-value"
+                >
+                    --
+                </div>
+
+                <div class="metric-foot">
+                    Edited + rejected AI outputs
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================================
+             ISSUE DISTRIBUTION + HUMAN OVERSIGHT
+        ================================================== -->
+
+        <section class="dashboard-grid">
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>
+                            Issue Distribution
+                        </h3>
+
+                        <p>
+                            Networking concepts across
+                            the case library
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="conceptChart"
+                    class="bar-chart"
+                >
+                </div>
+
+            </article>
+
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>
+                            Human Oversight
+                        </h3>
+
+                        <p>
+                            Human decisions on AI recommendations
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="review-summary">
+
+                    <div class="donut-wrapper">
+
+                        <div
+                            id="donut"
+                            class="donut"
+                        >
+
+                            <div class="donut-center">
+
+                                <strong
+                                    id="reviewTotalDonut"
+                                >
+                                    0
+                                </strong>
+
+                                <span>
+                                    Reviews
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="review-stats">
+
+                        <div class="review-row">
+
+                            <span
+                                class="legend accept"
+                            ></span>
+
+                            <span>
+                                Accepted
+                            </span>
+
+                            <strong id="accepted">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="review-row">
+
+                            <span
+                                class="legend edit"
+                            ></span>
+
+                            <span>
+                                Edited
+                            </span>
+
+                            <strong id="edited">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="review-row">
+
+                            <span
+                                class="legend reject"
+                            ></span>
+
+                            <span>
+                                Rejected
+                            </span>
+
+                            <strong id="rejected">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================================
+             RESPONSIBLE AI BANNER
+        ================================================== -->
+
+        <section
+            class="responsible-banner"
+            id="responsible-ai"
+        >
+
+            <div class="responsible-icon">
+                ◎
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Responsible AI Oversight
+                </h3>
+
+                <p>
+                    NetSage AI provides troubleshooting recommendations,
+                    while the human reviewer retains final authority.
+                    AI responses may be accepted, edited or rejected
+                    after checking actual network evidence.
+                </p>
+
+            </div>
+
+
+            <div class="responsible-stat">
+
+                <span>
+                    Human Corrections
+                </span>
+
+                <strong id="bannerCorrections">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             REVIEW HISTORY
+        ================================================== -->
+
+        <section
+            class="panel review-panel"
+            id="reviews"
+        >
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>
+                        Human Review History
+                    </h3>
+
+                    <p>
+                        Recent Responsible AI decisions
+                        recorded during troubleshooting.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <a
+                        href="/reviews"
+                        class="history-link"
+                    >
+                        View Full History →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>
+                            Case
+                        </th>
+
+                        <th>
+                            AI Diagnosis
+                        </th>
+
+                        <th>
+                            AI Confidence
+                        </th>
+
+                        <th>
+                            Human Decision
+                        </th>
+
+                        <th>
+                            Final Diagnosis
+                        </th>
+
+                        <th>
+                            Human Comment
+                        </th>
+
+                        <th>
+                            Evidence
+                        </th>
+
+                        <th>
+                            Reviewer
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody id="reviewTable">
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="empty-state"
+                        >
+                            Loading human review history...
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             HUMAN-IN-THE-LOOP INFO
+        ================================================== -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>
+                        Human-in-the-Loop Workflow
+                    </h3>
+
+                    <p>
+                        How NetSage handles AI-assisted
+                        troubleshooting responsibly.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="workflow-description">
+
+                <p>
+
+                    NetSage AI analyses the network symptom,
+                    topology and CLI evidence.
+
+                    It returns a predicted root cause,
+                    confidence level, supporting evidence,
+                    next diagnostic command and recommended fix.
+
+                    A human reviewer then validates the AI
+                    recommendation against the real evidence
+                    and selects
+                    <strong>Accept</strong>,
+                    <strong>Edit</strong>
+                    or
+                    <strong>Reject</strong>.
+
+                    Edited and rejected AI responses are
+                    documented as Responsible AI correction cases.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            NetSage AI
+
+            <span>•</span>
+
+            Human-in-the-Loop Network Troubleshooting
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='dashboard.js') }}"
+></script>
+
+</body>
+
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        NetSage AI — Responsible AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='governance.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                N
+            </div>
+
+            <div>
+
+                <h2>
+                    NetSage
+                </h2>
+
+                <span>
+                    Network Intelligence
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a
+                href="/troubleshoot"
+                class="nav-item"
+            >
+                ◇ Troubleshoot
+            </a>
+
+
+            <a
+                href="/dashboard"
+                class="nav-item"
+            >
+                ▣ Dashboard
+            </a>
+
+
+            <a
+                href="/cases"
+                class="nav-item"
+            >
+                ▥ Case Library
+            </a>
+
+
+            <a
+                href="/reviews"
+                class="nav-item"
+            >
+                ✓ Review History
+            </a>
+
+
+            <a
+                href="/responsible-ai"
+                class="nav-item active"
+            >
+                ◎ Responsible AI
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <span class="online-dot"></span>
+
+            <div>
+
+                <strong>
+                    Human Oversight Active
+                </strong>
+
+                <small>
+                    Responsible AI Logging
+                </small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    AI GOVERNANCE
+                </p>
+
+                <h1>
+                    Responsible AI
+                </h1>
+
+                <p>
+                    Document where NetSage AI required
+                    human correction and why.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- REQUIREMENT STATUS -->
+
+        <section
+            id="requirementBanner"
+            class="requirement-banner"
+        >
+
+            <div class="requirement-icon">
+                ◎
+            </div>
+
+
+            <div>
+
+                <span>
+                    PROJECT REQUIREMENT
+                </span>
+
+                <h3 id="requirementTitle">
+                    Loading Responsible AI status...
+                </h3>
+
+                <p id="requirementText">
+                    —
+                </p>
+
+            </div>
+
+
+            <strong id="requirementProgress">
+                -- / 5
+            </strong>
+
+        </section>
+
+
+        <!-- METRICS -->
+
+        <section class="metrics">
+
+            <article>
+
+                <span>
+                    Total Reviews
+                </span>
+
+                <strong id="totalReviews">
+                    --
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    AI Corrections
+                </span>
+
+                <strong
+                    id="correctionCases"
+                    class="orange"
+                >
+                    --
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    Verified Corrections
+                </span>
+
+                <strong
+                    id="verifiedCorrections"
+                    class="green"
+                >
+                    --
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    Correction Rate
+                </span>
+
+                <strong id="correctionRate">
+                    --
+                </strong>
+
+            </article>
+
+        </section>
+
+
+        <!-- EXPLANATION -->
+
+        <section class="panel explanation">
+
+            <h3>
+                Why Human Correction Matters
+            </h3>
+
+            <p>
+                NetSage AI is designed as a troubleshooting
+                assistant rather than an autonomous decision maker.
+                A human reviewer validates every AI recommendation
+                against network evidence. When the AI is incomplete
+                or incorrect, the reviewer edits or rejects the
+                diagnosis and records the reason for correction.
+            </p>
+
+        </section>
+
+
+        <!-- CORRECTION CARDS -->
+
+        <section>
+
+            <div class="panel-header correction-header">
+
+                <div>
+
+                    <h3>
+                        AI Correction Cases
+                    </h3>
+
+                    <p>
+                        Cases where a human edited or rejected
+                        the AI troubleshooting diagnosis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="correctionGrid"
+                class="correction-grid"
+            >
+
+                <div class="empty-card">
+                    Loading correction cases...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            NetSage AI • Responsible AI
+            Human Oversight
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='responsible_ai.js') }}"
+></script>
+
+</body>
+
+</html>

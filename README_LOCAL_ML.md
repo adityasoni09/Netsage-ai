@@ -1,0 +1,2 @@
+ I am Aditya Soni  and i have created this AI engine that troubleshoots 52 different networking cases with the help of a local ai which is reviewed by a human for verification.
+                        It works without any external API and provide AI logs,dashboard,case library etc

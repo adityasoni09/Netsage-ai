@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        NetSage AI — Case Library
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='case_library.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                N
+            </div>
+
+            <div>
+
+                <h2>
+                    NetSage
+                </h2>
+
+                <span>
+                    Network Intelligence
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a
+                href="/troubleshoot"
+                class="nav-link"
+            >
+                ◈ Troubleshoot
+            </a>
+
+            <a
+                href="/dashboard"
+                class="nav-link"
+            >
+                ▣ Dashboard
+            </a>
+
+            <a
+                href="/cases"
+                class="nav-link active"
+            >
+                ◫ Case Library
+            </a>
+
+            <a
+                href="/dashboard#reviews"
+                class="nav-link"
+            >
+                ✓ Review History
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <span class="online-dot"></span>
+
+            <div>
+
+                <strong>
+                    Case Library Online
+                </strong>
+
+                <small>
+                    54 scenarios available
+                </small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <main class="main">
+
+        <header>
+
+            <div>
+
+                <p class="eyebrow">
+                    NETWORK KNOWLEDGE BASE
+                </p>
+
+                <h1>
+                    Case Library
+                </h1>
+
+                <p class="subtitle">
+
+                    Browse troubleshooting scenarios,
+                    evidence categories and network fault
+                    families.
+
+                </p>
+
+            </div>
+
+
+            <a
+                href="/troubleshoot"
+                class="primary-link"
+            >
+                + Start Troubleshooting
+            </a>
+
+        </header>
+
+
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <span>
+                    Total Cases
+                </span>
+
+                <strong id="totalCases">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    Packet Tracer
+                </span>
+
+                <strong id="ptCases">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    Health Cases
+                </span>
+
+                <strong id="healthCases">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    Visible Cases
+                </span>
+
+                <strong id="visibleCases">
+                    --
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="filters">
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search case, fault, symptom..."
+            >
+
+
+            <select id="categoryFilter">
+
+                <option value="">
+                    All Categories
+                </option>
+
+            </select>
+
+
+            <select id="layerFilter">
+
+                <option value="">
+                    All OSI Layers
+                </option>
+
+            </select>
+
+
+            <select id="conceptFilter">
+
+                <option value="">
+                    All Concepts
+                </option>
+
+            </select>
+
+        </section>
+
+
+
+        <section>
+
+            <div class="library-header">
+
+                <div>
+
+                    <h3>
+                        Troubleshooting Cases
+                    </h3>
+
+                    <p>
+                        Select a case to inspect or analyze.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="caseGrid"
+                class="case-grid"
+            >
+
+                <div class="loading">
+                    Loading case library...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            NetSage AI
+            •
+            Evidence-Driven Network Troubleshooting
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='case_library.js') }}"
+></script>
+
+</body>
+
+</html>

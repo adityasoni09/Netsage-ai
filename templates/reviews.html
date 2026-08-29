@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        NetSage AI — Review History
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='governance.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                N
+            </div>
+
+            <div>
+                <h2>NetSage</h2>
+                <span>Network Intelligence</span>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/troubleshoot" class="nav-item">
+                ◇ Troubleshoot
+            </a>
+
+            <a href="/dashboard" class="nav-item">
+                ▣ Dashboard
+            </a>
+
+            <a href="/cases" class="nav-item">
+                ▥ Case Library
+            </a>
+
+            <a href="/reviews" class="nav-item active">
+                ✓ Review History
+            </a>
+
+            <a href="/responsible-ai" class="nav-item">
+                ◎ Responsible AI
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <span class="online-dot"></span>
+
+            <div>
+                <strong>Human Oversight Active</strong>
+                <small>Decisions Logged</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    HUMAN OVERSIGHT
+                </p>
+
+                <h1>
+                    Review History
+                </h1>
+
+                <p>
+                    Inspect every human decision made
+                    on NetSage AI troubleshooting outputs.
+                </p>
+
+            </div>
+
+
+            <a
+                href="/troubleshoot"
+                class="primary-link"
+            >
+                + New Troubleshooting Review
+            </a>
+
+        </header>
+
+
+        <section class="metrics">
+
+            <article>
+                <span>Total Reviews</span>
+                <strong id="totalReviews">--</strong>
+            </article>
+
+            <article>
+                <span>Accepted</span>
+                <strong id="accepted" class="green">--</strong>
+            </article>
+
+            <article>
+                <span>Edited</span>
+                <strong id="edited" class="orange">--</strong>
+            </article>
+
+            <article>
+                <span>Rejected</span>
+                <strong id="rejected" class="red">--</strong>
+            </article>
+
+        </section>
+
+
+        <section class="summary-strip">
+
+            <div>
+                <span>AI Acceptance Rate</span>
+                <strong id="acceptanceRate">--</strong>
+            </div>
+
+            <div>
+                <span>Human Correction Rate</span>
+                <strong id="correctionRate">--</strong>
+            </div>
+
+            <div>
+                <span>Evidence Verified</span>
+                <strong id="evidenceRate">--</strong>
+            </div>
+
+        </section>
+
+
+        <section class="filters">
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search case, diagnosis, reviewer or comment..."
+            >
+
+            <select id="verdictFilter">
+
+                <option value="">
+                    All Decisions
+                </option>
+
+                <option value="ACCEPT">
+                    Accepted
+                </option>
+
+                <option value="EDIT">
+                    Edited
+                </option>
+
+                <option value="REJECT">
+                    Rejected
+                </option>
+
+            </select>
+
+
+            <select id="evidenceFilter">
+
+                <option value="">
+                    All Evidence Status
+                </option>
+
+                <option value="verified">
+                    Evidence Verified
+                </option>
+
+                <option value="unverified">
+                    Not Verified
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>
+                        Human Decision Log
+                    </h3>
+
+                    <p>
+                        Complete review history for
+                        AI-generated diagnoses.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+                        <th>Case</th>
+                        <th>AI Diagnosis</th>
+                        <th>Confidence</th>
+                        <th>Human Decision</th>
+                        <th>Final Diagnosis</th>
+                        <th>Human Comment</th>
+                        <th>Evidence</th>
+                        <th>Reviewer</th>
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody id="reviewTable">
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="empty"
+                        >
+                            Loading review history...
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            NetSage AI • Human-in-the-Loop
+            Network Troubleshooting
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='reviews.js') }}"
+></script>
+
+</body>
+
+</html>

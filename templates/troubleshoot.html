@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NetSage AI — Troubleshooting</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='troubleshoot.css') }}"
+    >
+</head>
+
+
+<body>
+
+<div class="app-shell">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                N
+            </div>
+
+            <div class="brand-copy">
+
+                <h2>NetSage</h2>
+
+                <span>
+                    Network Intelligence
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <a
+                href="/troubleshoot"
+                class="nav-item active"
+            >
+                <span class="nav-symbol">◇</span>
+                Troubleshoot
+            </a>
+
+
+            <a
+                href="/dashboard"
+                class="nav-item"
+            >
+                <span class="nav-symbol">▣</span>
+                Dashboard
+            </a>
+
+
+            <a
+                href="/cases"
+                class="nav-item"
+            >
+                <span class="nav-symbol">▥</span>
+                Case Library
+            </a>
+
+
+            <a
+                href="/dashboard#reviews"
+                class="nav-item"
+            >
+                <span class="nav-symbol">✓</span>
+                Review History
+            </a>
+
+
+            <a
+                href="/dashboard#responsible-ai"
+                class="nav-item"
+            >
+                <span class="nav-symbol">◎</span>
+                Responsible AI
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-status">
+
+            <span class="status-dot"></span>
+
+            <div>
+
+                <strong>
+                    Local AI Online
+                </strong>
+
+                <small>
+                    Evidence Engine Active
+                </small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    NETWORK TROUBLESHOOTING
+                </p>
+
+                <h1>
+                    Troubleshooting Workspace
+                </h1>
+
+                <p class="page-description">
+                    Analyze network evidence using NetSage AI,
+                    then validate the recommendation through
+                    human oversight.
+                </p>
+
+            </div>
+
+
+            <div class="ready-badge">
+
+                <span class="ready-dot"></span>
+
+                NetSage Ready
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             STEP 1
+        ================================================== -->
+
+        <section class="panel select-panel">
+
+            <div class="section-heading">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h3>
+                        Select Network Case
+                    </h3>
+
+                    <p>
+                        Choose a troubleshooting scenario
+                        from the NetSage case library.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="selector-row">
+
+                <select id="caseSelect">
+
+                    <option value="">
+                        Loading cases...
+                    </option>
+
+                </select>
+
+
+                <button
+                    id="analyzeButton"
+                    class="primary-button"
+                    disabled
+                >
+                    ◇ Run Analysis
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CASE OVERVIEW
+        ================================================== -->
+
+        <section
+            id="caseOverview"
+            class="case-overview hidden"
+        >
+
+            <article class="summary-card">
+
+                <span class="summary-label">
+                    SYMPTOM
+                </span>
+
+                <h3>
+                    Observed Behaviour
+                </h3>
+
+                <p id="symptomText">
+                    —
+                </p>
+
+            </article>
+
+
+            <article class="summary-card">
+
+                <span class="summary-label">
+                    TOPOLOGY
+                </span>
+
+                <h3>
+                    Network Context
+                </h3>
+
+                <p id="topologyText">
+                    —
+                </p>
+
+            </article>
+
+
+            <article class="summary-card compact-card">
+
+                <span class="summary-label">
+                    CLASSIFICATION
+                </span>
+
+                <h3 id="conceptText">
+                    —
+                </h3>
+
+                <p id="layerText">
+                    —
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================================
+             CLI EVIDENCE
+        ================================================== -->
+
+        <section
+            id="evidencePanel"
+            class="panel hidden"
+        >
+
+            <div class="panel-header-row">
+
+                <div class="section-heading">
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            CLI Evidence
+                        </h3>
+
+                        <p>
+                            Network evidence supplied to
+                            the troubleshooting engine.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <span class="evidence-badge">
+                    Evidence Source
+                </span>
+
+            </div>
+
+
+            <pre
+                id="evidenceText"
+                class="terminal"
+            ></pre>
+
+        </section>
+
+
+        <!-- =================================================
+             LOADING STATE
+        ================================================== -->
+
+        <section
+            id="loadingBox"
+            class="analysis-loader hidden"
+        >
+
+            <div class="spinner"></div>
+
+            <div>
+
+                <strong>
+                    NetSage is analysing the case...
+                </strong>
+
+                <span>
+                    Evaluating symptom, topology and CLI evidence.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             AI ANALYSIS
+        ================================================== -->
+
+        <section
+            id="analysisArea"
+            class="hidden"
+        >
+
+            <div class="section-heading analysis-heading">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h3>
+                        NetSage AI Troubleshooting Analysis
+                    </h3>
+
+                    <p>
+                        AI-generated diagnosis based on
+                        the supplied network evidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIMARY AI CARD -->
+
+            <article class="ai-analysis-card">
+
+                <div class="ai-card-header">
+
+                    <div>
+
+                        <span class="ai-label">
+                            NETSAGE LOCAL AI
+                        </span>
+
+                        <h2>
+                            Troubleshooting Recommendation
+                        </h2>
+
+                    </div>
+
+
+                    <div class="ai-icon">
+                        AI
+                    </div>
+
+                </div>
+
+
+                <div class="primary-diagnosis">
+
+                    <span>
+                        PREDICTED ROOT CAUSE
+                    </span>
+
+                    <strong id="aiRootCause">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="confidence-section">
+
+                    <div class="confidence-heading">
+
+                        <span>
+                            AI Confidence
+                        </span>
+
+                        <strong id="aiConfidence">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="confidence-track">
+
+                        <div
+                            id="aiConfidenceBar"
+                            class="confidence-fill"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-meta-grid">
+
+                    <div class="meta-item">
+
+                        <span>
+                            OSI Layer
+                        </span>
+
+                        <strong id="aiLayer">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="meta-item">
+
+                        <span>
+                            Networking Concept
+                        </span>
+
+                        <strong id="aiConcept">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="meta-item">
+
+                        <span>
+                            Similar Reference
+                        </span>
+
+                        <strong id="referenceCase">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="meta-item">
+
+                        <span>
+                            Review Priority
+                        </span>
+
+                        <strong id="reviewPriority">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="analysis-detail">
+
+                    <span class="detail-label">
+                        EVIDENCE USED BY AI
+                    </span>
+
+                    <div
+                        id="aiEvidenceList"
+                        class="evidence-list"
+                    ></div>
+
+                </div>
+
+
+                <div class="analysis-detail">
+
+                    <span class="detail-label">
+                        NEXT RECOMMENDED COMMAND
+                    </span>
+
+                    <code id="aiCommand">
+                        —
+                    </code>
+
+                </div>
+
+
+                <div class="analysis-detail">
+
+                    <span class="detail-label">
+                        RECOMMENDED FIX
+                    </span>
+
+                    <p id="aiFix">
+                        —
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 DETERMINISTIC SUPPORT
+            ================================================== -->
+
+            <article class="safety-card">
+
+                <div class="safety-header">
+
+                    <div>
+
+                        <span class="safety-label">
+                            SUPPORTING VALIDATION
+                        </span>
+
+                        <h3>
+                            Deterministic Safety Check
+                        </h3>
+
+                    </div>
+
+
+                    <span class="support-tag">
+                        Internal Signal
+                    </span>
+
+                </div>
+
+
+                <p class="safety-description">
+                    This checker provides an independent supporting
+                    signal for the human reviewer. It is not the
+                    final troubleshooting decision.
+                </p>
+
+
+                <div class="safety-grid">
+
+                    <div>
+
+                        <span>
+                            Rule Triggered
+                        </span>
+
+                        <strong id="ruleCheck">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Supporting Finding
+                        </span>
+
+                        <strong id="ruleFinding">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Rule Confidence
+                        </span>
+
+                        <strong id="ruleConfidence">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 HUMAN VERIFICATION BANNER
+            ================================================== -->
+
+            <article class="human-banner">
+
+                <div class="human-banner-icon">
+                    !
+                </div>
+
+
+                <div>
+
+                    <span class="human-label">
+                        HUMAN VERIFICATION REQUIRED
+                    </span>
+
+                    <h3>
+                        Review the AI Troubleshooting Recommendation
+                    </h3>
+
+                    <p>
+                        NetSage AI provides an advisory diagnosis.
+                        Review the evidence and determine whether
+                        the AI response should be accepted,
+                        edited or rejected.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 HUMAN REVIEW
+            ================================================== -->
+
+            <section class="panel human-review-panel">
+
+                <div class="section-heading">
+
+                    <div class="step-number">
+                        04
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Human Oversight
+                        </h3>
+
+                        <p>
+                            The human reviewer makes the final
+                            troubleshooting decision.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="review-actions">
+
+                    <button
+                        class="review-button accept"
+                        data-verdict="ACCEPT"
+                    >
+                        ✓ Accept AI Diagnosis
+                    </button>
+
+
+                    <button
+                        class="review-button edit"
+                        data-verdict="EDIT"
+                    >
+                        ✎ Edit AI Diagnosis
+                    </button>
+
+
+                    <button
+                        class="review-button reject"
+                        data-verdict="REJECT"
+                    >
+                        ✕ Reject AI Diagnosis
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="reviewForm"
+                    class="review-form hidden"
+                >
+
+                    <div class="selected-review">
+
+                        Human decision:
+
+                        <strong id="selectedVerdict">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <label>
+
+                        Final Human Diagnosis
+
+                        <input
+                            type="text"
+                            id="finalDiagnosis"
+                            placeholder="Enter the final diagnosis"
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Human Review Notes
+
+                        <textarea
+                            id="reviewReason"
+                            placeholder="Explain why the AI diagnosis was accepted, edited or rejected."
+                        ></textarea>
+
+                    </label>
+
+
+                    <div class="review-bottom-grid">
+
+                        <label class="check-row">
+
+                            <input
+                                type="checkbox"
+                                id="evidenceVerified"
+                                checked
+                            >
+
+                            CLI evidence verified
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="reviewer"
+                            value="Reviewer-01"
+                            placeholder="Reviewer ID"
+                        >
+
+                    </div>
+
+
+                    <button
+                        id="saveReviewButton"
+                        class="save-review-button"
+                    >
+                        Save Human Review
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="reviewSuccess"
+                    class="review-success hidden"
+                >
+                    ✓ Human review saved successfully.
+                    The decision is now part of the Responsible AI history.
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <footer class="footer">
+
+            NetSage AI
+
+            <span>•</span>
+
+            Human-in-the-Loop Network Troubleshooting
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='troubleshoot.js') }}"
+></script>
+
+</body>
+
+</html>
